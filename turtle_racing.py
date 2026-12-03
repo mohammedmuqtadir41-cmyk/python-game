@@ -1,6 +1,9 @@
 import turtle
 import time
+import random
+
 WIDTH, HEIGHT = 500, 500
+COLORS = ["red", "blue", "green", "orange", "purple", "yellow", "pink", "cyan"]
 
 def number_of_racers() :
     racers = 0
@@ -17,37 +20,36 @@ def number_of_racers() :
         else:
             print("please enter a number in the range (2 - 10)")
 
+
+def create_turtles(colors):
+    racers = []
+    spacingx = WIDTH // (len(colors) + 1)
+    for i, color in enumerate (colors):
+        racer = turtle.Turtle()
+        racer.color(color)
+        racer.shape('turtle')
+        racer.speed(2)
+        racer.left(90)
+        racer.penup()
+        racer.setpos(-WIDTH//2 + (i + 1) * spacingx, -HEIGHT//2 + 20)
+        racer.pendown()
+        racers.append(racer)
+        
+
+    return racer
+
 def init_number_of_racers() :
     screen = turtle.Screen()
     screen.setup(WIDTH, HEIGHT)
     screen.title("turtle racing game ")
-            
-
 
 racers = number_of_racers()
 init_number_of_racers()
 
-racer = turtle.Turtle()
-racer2 = turtle.Turtle()
 
-racer.forward(100)
-racer.speed(2)
-racer.shape('turtle')
-racer.penup()
-racer.color('green')
-racer.left(90)
-racer.forward(100)
-racer.right(90)
-racer.backward(100)
+random.shuffle(COLORS)
+colors = COLORS[:racers]
 
-racer2.forward(200)
-racer2.speed(6)
-racer2.shape('turtle')
-racer2.penup()
-racer2.color('red')
-racer2.right(90)
-racer2.forward(100)
-racer2.left(90)
-racer2.backward(100)
+racers = create_turtles(colors)
 
-time.sleep(5)
+print(colors)
